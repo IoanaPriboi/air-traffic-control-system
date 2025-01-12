@@ -59,6 +59,7 @@ public class Runway<T extends Airplane> {
                 airplane.getStatus().equals(AirplaneStatus.WAITING_FOR_TAKEOFF)) {
             throw new IncorrectRunwayException();
         }
+        
         if (this.usage.equals("takeoff") &&
                 airplane.getStatus().equals(AirplaneStatus.WAITING_FOR_LANDING)) {
             throw new IncorrectRunwayException();

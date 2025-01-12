@@ -83,21 +83,18 @@ public class FlightsManager {
         if (airplane == null) {
             return null;
         }
+
         return timestamp.format(DateTimeFormatter.ofPattern("HH:mm:ss")) + " | " + airplane;
     }
 
     public String getRunwayInfo(String[] parts) throws IOException {
         String runwayId = parts[2];
         LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
+        
+        // Caut pista cu id-ul dat
+        Runway<?> runway = getRunway(runwayId);
 
-        Runway<?> runway = wideRunways.get(runwayId);
-        if (runway == null) {
-            runway = narrowRunways.get(runwayId);
-        }
-        if (runway == null) {
-            return null;
-        }
-
+        // Verific daca pista este disponibila la momentul timestamp
         if (runway.isAvailable(timestamp)) {
             runway.setStatus(RunwayStatus.FREE);
         } else {
@@ -111,14 +108,11 @@ public class FlightsManager {
         String runwayId = parts[2];
         LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
         Airplane airplane;
-        Runway<?> runway = wideRunways.get(runwayId);
-        if (runway == null) {
-            runway = narrowRunways.get(runwayId);
-        }
-        if (runway == null) {
-            System.out.println("Runway not found.");
-            return;
-        }
+
+        // Caut pista cu id-ul dat
+        Runway<?> runway = getRunway(runwayId);
+
+        // Extrag primul avion din coada pistei
         airplane = runway.getAirplane(timestamp);
 
         if (airplane == null) {
@@ -138,6 +132,14 @@ public class FlightsManager {
 
             runway.setAvailableAt(timestamp.plusMinutes(10));
         }
+    }
+
+    public Runway<?> getRunway(String runwayId) {
+        Runway<?> runway = wideRunways.get(runwayId);
+        if (runway == null) {
+            runway = narrowRunways.get(runwayId);
+        }
+        return runway;
     }
 }
 
