@@ -13,9 +13,12 @@ public class Main {
             return;
         }
 
+        // Citesc numele testului si deschid fisierul de intrare corespunzator testului
         String testName = args[0];
         String inputFilePath = "src/main/resources/" + testName + "/input.in";
         File inputFile = new File(inputFilePath);
+
+        // Creez un obiect de tip FlightsManager si citesc comenzile din fisier
         FlightsManager flightsManager = new FlightsManager();
         PrintWriter pw = null;
         Scanner scanner = null;
@@ -23,9 +26,9 @@ public class Main {
             scanner = new Scanner(inputFile);
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] parts = line.split(" - ");
-                String command = parts[1];
-                LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
+                String[] parts = line.split(" - ");                 // Folosesc split pentru a separa toate partile unei comezi
+                String command = parts[1];                          // Extrag comanda propriu-zisa
+                LocalTime timestamp = LocalTime.parse(parts[0]);    // Extrag timestamp-ul
 
                 switch (command) {
                     case "add_runway_in_use":

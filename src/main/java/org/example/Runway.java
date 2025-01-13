@@ -28,6 +28,7 @@ public class Runway<T extends Airplane> {
         this.availableAt = availableAt;     // Momentul in care pista devine utilizabila
         this.status = RunwayStatus.FREE;    // Initial pista e libera
 
+        // Verifica tipul de pista si seteaza comparatorul corespunzator
         if (usage.equals("landing")) {
             this.airplanes = new PriorityQueue<>(landingComparator());
         } else {

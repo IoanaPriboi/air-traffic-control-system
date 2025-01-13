@@ -15,17 +15,18 @@ public class FlightsManager {
     private final HashMap<String, Airplane> airplanes = new HashMap<>();
 
     public void addRunwayInUse(String[] parts) {
-        LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
+        LocalTime timestamp = LocalTime.parse(parts[0]);
         String runwayId = parts[2];
         String runwayUsage = parts[3];
         String acceptedPlaneType = parts[4];
 
+        // Adaug pista in HashMap-ul corespunzator tipului de avion
         if (acceptedPlaneType.equals("wide body")) {
-            Runway<WideBodyAirplane> runway1 = new Runway<>(runwayId, runwayUsage, timestamp);
-            wideRunways.put(runwayId, runway1);
+            Runway<WideBodyAirplane> runway = new Runway<>(runwayId, runwayUsage, timestamp);
+            wideRunways.put(runwayId, runway);
         } else if (acceptedPlaneType.equals("narrow body")) {
-            Runway<NarrowBodyAirplane> runway1 = new Runway<>(runwayId, runwayUsage, timestamp);
-            narrowRunways.put(runwayId, runway1);
+            Runway<NarrowBodyAirplane> runway = new Runway<>(runwayId, runwayUsage, timestamp);
+            narrowRunways.put(runwayId, runway);
         }
     }
 
@@ -35,7 +36,7 @@ public class FlightsManager {
         String flightId = parts[4];
         String departureLocation = parts[5];
         String arrivalLocation = parts[6];
-        LocalTime desiredTime = LocalTime.parse(parts[7], DateTimeFormatter.ofPattern("HH:mm:ss"));
+        LocalTime desiredTime = LocalTime.parse(parts[7]);
         String runwayId = parts[8];
 
         // Verific daca zborul are o urgenta
@@ -68,13 +69,13 @@ public class FlightsManager {
         // Adaug avionul in coada pistei
         runway.addAirplane(airplane);
 
-        // Adaug avionul in Map-ul universal, cu toate avioanele
+        // Adaug avionul in HashMap-ul cu toate avioanele
         airplanes.put(airplane.getFlightId(), airplane);
     }
 
 
     public String getFlightInfo(String[] parts) {
-        LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
+        LocalTime timestamp = LocalTime.parse(parts[0]);
         String flightId = parts[2];
 
         // Caut avionul pe baza id-ului zborului
@@ -89,7 +90,7 @@ public class FlightsManager {
 
     public String getRunwayInfo(String[] parts) throws IOException {
         String runwayId = parts[2];
-        LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
+        LocalTime timestamp = LocalTime.parse(parts[0]);
         
         // Caut pista cu id-ul dat
         Runway<?> runway = getRunway(runwayId);
@@ -106,7 +107,7 @@ public class FlightsManager {
 
     public void permissionForManeuver(String[] parts) throws UnavailableRunwayException {
         String runwayId = parts[2];
-        LocalTime timestamp = LocalTime.parse(parts[0], DateTimeFormatter.ofPattern("HH:mm:ss"));
+        LocalTime timestamp = LocalTime.parse(parts[0]);
         Airplane airplane;
 
         // Caut pista cu id-ul dat
@@ -115,12 +116,13 @@ public class FlightsManager {
         // Extrag primul avion din coada pistei
         airplane = runway.getAirplane(timestamp);
 
+        // Verific daca pista mai avea avioane in coada
         if (airplane == null) {
             System.out.println("No flights scheduled for this runway.");
             return;
         }
 
-        // Modific statusul avionului, ora la care a aterizat/decolat si modific
+        // Modific statusul avionului, ora la care a aterizat/decolat si ora la care pista devine disponibila
         if (airplane.getStatus().equals(AirplaneStatus.WAITING_FOR_TAKEOFF)) {
             airplane.setStatus(AirplaneStatus.DEPARTED);
             airplane.setActualTime(timestamp);
@@ -134,6 +136,7 @@ public class FlightsManager {
         }
     }
 
+    // Cauta si returneaza pista cu id-ul dat
     public Runway<?> getRunway(String runwayId) {
         Runway<?> runway = wideRunways.get(runwayId);
         if (runway == null) {
