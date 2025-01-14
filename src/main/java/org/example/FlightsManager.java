@@ -91,7 +91,7 @@ public class FlightsManager {
     public String getRunwayInfo(String[] parts) throws IOException {
         String runwayId = parts[2];
         LocalTime timestamp = LocalTime.parse(parts[0]);
-        
+
         // Caut pista cu id-ul dat
         Runway<?> runway = getRunway(runwayId);
 

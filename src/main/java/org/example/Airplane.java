@@ -57,7 +57,7 @@ public abstract class Airplane {
     public String toString() {
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-        return  model + " - " + flightId + " - " +
+        return model + " - " + flightId + " - " +
                 departureLocation + " - " + arrivalLocation + " - " +
                 status + " - " + desiredTime.format(timeFormatter) +
                 (actualTime != null ? " - " + actualTime.format(timeFormatter) : "");
