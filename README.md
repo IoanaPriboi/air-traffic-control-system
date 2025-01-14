@@ -44,7 +44,7 @@ Cele doua clase sunt derivate din clasa Airplane si reprezinta cele doua tipuri 
 
 
 ## Runway
-Gestionează o pista de aterizare sau decolare si este modelata prin genericitate (`Runway<T extends Airplane>`), pentru a accepta doar obiecte de tip `Airplane`: fie `WideBodyAirplane`, fie `NarrowBodyAirplane`.
+Gestioneaza o pista de aterizare sau decolare si este modelata prin genericitate (`Runway<T extends Airplane>`), pentru a accepta doar obiecte de tip `Airplane`: fie `WideBodyAirplane`, fie `NarrowBodyAirplane`.
 
 #### <ins> Atribute </ins>
 * private `String id`;                    - id-ul pistei
@@ -71,7 +71,7 @@ Gestionează o pista de aterizare sau decolare si este modelata prin genericitat
 * private `Comparator<T> takeoffComparator()` - comparatorul pentru avioanele care decoleaza
     * prioritatea se face crescator in functie de timpul dorit de decolare al avioanelor
 * private `Comparator<T> landingComparator()` - comparatorul pentru avioanele care aterizeaza
-    * prioritatea se face in primul rand daca avionul este marcat ca avand o urgenta, si apoi în functie de timpul dorit de aterizare
+    * prioritatea se face in primul rand daca avionul este marcat ca avand o urgenta, si apoi in functie de timpul dorit de aterizare
 
 ## FlightsManager
 Contine implementarile pentru functiile legate de comenzi. Este practic o clasa auxiliara, folosita pentru a separa clar responsabilitatile in proiect si pentru a nu aglomara clasa Main. Voi folosi metodele din clasa aceasta in metoda main() pentru a executa comenzile date de operator.
